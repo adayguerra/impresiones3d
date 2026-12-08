@@ -14,3 +14,4 @@ GoblinSword7 [[122.462 122.091   0.   ]
  [147.538 157.909  32.194]]
 GoblinSword8 [[170.23  124.437   0.   ]
  [199.77  155.563  30.606]]
+Cama 3MF: /mnt/data/goblins_rol/Goblins_A10Pro_02.3mf

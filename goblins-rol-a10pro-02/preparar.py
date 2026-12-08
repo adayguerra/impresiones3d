@@ -2,7 +2,7 @@
 Uso: python preparar.py /ruta/con/STL [salida.3mf]
 Dependencias: python -m pip install trimesh numpy lxml
 """
-import sys, pathlib, io, zipfile
+import sys, pathlib, io, zipfile, re
 import numpy as np
 import trimesh
 from trimesh.exchange.threemf import export_3MF
@@ -23,6 +23,7 @@ for i,a in enumerate(bounds):
     assert np.all(a[0,:2]>=8) and np.all(a[1,:2]<=212) and abs(a[0,2])<1e-5
     for b in bounds[i+1:]:
         assert np.any(np.maximum(b[0,:2]-a[1,:2], a[0,:2]-b[1,:2])>=8)
+# Merge coincident STL vertices only, to reduce 3MF size without changing triangles.
 for m in scene.geometry.values(): m.merge_vertices(digits_vertex=7)
 raw=export_3MF(scene)
 config=pathlib.Path(__file__).with_name('perfil_A10Pro_02_PLA.ini').read_bytes()
