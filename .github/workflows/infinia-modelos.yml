@@ -1,0 +1,30 @@
+name: Generar modelos Infinia
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'llaveros/infinia/generar.py'
+      - '.github/workflows/infinia-modelos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: python -m pip install numpy==2.3.5 shapely==2.1.2 scikit-image==0.26.0 trimesh==4.11.1 matplotlib==3.10.8
+      - name: Generar y validar
+        run: python llaveros/infinia/generar.py
+      - name: Publicar modelos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add llaveros/infinia/Infinia_*
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Añadir STL y paquete Infinia [skip ci]"
+          git push origin HEAD:main
